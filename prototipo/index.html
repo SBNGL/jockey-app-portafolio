@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jockey App — prototipo de contenido</title>
+<meta name="claude:search" content="Prototipo funcional de una app móvil para motociclistas en Colombia: inicio, GPS, guantera de documentos, mantenimiento, estadísticas, alertas, perfil y un flujo conversacional para pedir asistencia en carretera. Se navega como una app dentro de un marco de teléfono, con un panel lateral que explica los patrones de contenido y los cambios de microcopy de cada pantalla. Tema oscuro con naranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: copiloto confiable, claro y calmado
+   IDEA: la app misma en un teléfono, con la libreta del UX writer al lado
+   PICTURE: el teléfono funcionando es la imagen principal
+   COLOUR and TYPE: tokens del Figma (fondo #08090F, naranja #FF8A00, cian, ámbar, rojo #FF5C80); Inter
+   LAYOUT: teléfono a la izquierda, notas de contenido a la derecha; apilado en móvil */
+:root{color-scheme:dark;--bg:#08090F;--sf:#10111C;--sf2:#171827;--line:#262838;--ink:#FFFFFF;--ink2:#A2A2B8;--ink3:#87879B;--brand:#FF8A00;--ok:#00CEE9;--warn:#FFBF00;--bad:#FF5C80;--data:#A48AFF;--on:#08090F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#050609;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+h1[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 48px;display:grid;grid-template-columns:420px minmax(0,1fr);gap:40px;align-items:start}
+.top{grid-column:1/-1}
+.top h1{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.top p{margin:0;color:var(--ink2);max-width:70ch}
+.phone{width:393px;height:812px;border-radius:44px;border:10px solid #1c1d29;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 30px 80px #0008;position:sticky;top:20px}
+.scr{position:absolute;inset:0 0 72px 0;overflow-y:auto;scroll-padding-bottom:24px;scrollbar-width:thin}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.phone{position:relative;top:0;margin:0 auto;width:min(393px,100%)}}
+@media(max-width:430px){.wrap{padding:16px 0 32px}.top{padding:0 16px}.phone{border:0;border-radius:0;width:100%;height:760px}.notes{padding:0 16px}}
+</style>
+<div class="wrap">
+<header class="top">
+<h1>Jockey App: prototipo de contenido</h1>
+<p>Navega como en el teléfono. A la derecha, cada pantalla muestra qué patrones de contenido usa y qué texto de la app en Figma cambió. Las personas, placas y cifras son datos de ejemplo; las fechas se calculan desde hoy.</p>
+</header>
+
+<style>
+.hd{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.mark{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;color:var(--on);font-weight:800}
+.hd b{display:block;font-size:15px;letter-spacing:.02em}
+.hd small{color:var(--ok);font-size:12px}
+.bell{margin-left:auto;width:44px;height:44px;border-radius:12px;background:var(--sf);border:0;position:relative;cursor:pointer}
+.bell i{position:absolute;top:6px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:var(--on);font:700 11px/18px Inter;font-style:normal}
+.nav{position:absolute;left:0;right:0;bottom:0;height:72px;display:grid;grid-template-columns:repeat(5,1fr);background:#0c0d16;border-top:1px solid var(--line)}
+.nav a{display:grid;place-items:center;align-content:center;gap:2px;color:var(--ink2);text-decoration:none;font-size:12px}
+.nav a svg{width:22px;height:22px}
+.nav a[aria-current=page]{color:var(--brand)}
+.nav a.sos{color:var(--bad)}
+.nav a.sos[aria-current=page]{color:var(--bad);font-weight:700}
+.pg{padding:20px 20px 32px}
+.pg h1{font-size:28px;line-height:1.15;margin:4px 0 4px}
+.lead{color:var(--ink2);margin:0 0 18px;font-size:15px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.k{color:var(--ink3);font-size:13px}
+.big{font-size:26px;font-weight:700;line-height:1.1}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.b-ok{color:var(--ok);background:#00CEE926}.b-warn{color:var(--warn);background:#FFBF0026}.b-bad{color:var(--bad);background:#FF5C8026}.b-info{color:var(--ink2);background:#A2A2B826}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--sf);font-weight:600;cursor:pointer;padding:10px 16px;text-align:center}
+.btn.pri{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.btn.dan{background:var(--bad);color:var(--on);border-color:var(--bad)}
+.btn.ghost{background:none}
+.link{background:none;border:0;color:var(--brand);font-weight:600;min-height:44px;padding:0;cursor:pointer;text-align:left}
+.sec{font-size:13px;font-weight:700;color:var(--ink2);margin:22px 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:block;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:inherit;min-height:44px}
+.tile b{display:block;margin-bottom:2px}
+.alert{border-left:4px solid var(--warn)}
+.alert.Urgente{border-left-color:var(--bad)}.alert.Informativa{border-left-color:var(--ink3)}
+.alert h3{font-size:16px;margin:6px 0 4px}
+.alert p{margin:0 0 8px;color:var(--ink2);font-size:14px}
+.hero{border-radius:20px;padding:18px;background:linear-gradient(160deg,#1d1408,#10111C 60%);border:1px solid #3a2a14;margin-bottom:12px}
+.hero .big{font-size:22px}
+.bar{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--brand)}
+.map{height:220px;border-radius:18px;background:#0b1520;border:1px solid var(--line);position:relative;overflow:hidden;margin-bottom:12px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.sheet>div{background:var(--sf2);width:100%;border-radius:22px 22px 0 0;padding:20px;max-height:88%;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:20px}
+label{display:block;font-size:14px;color:var(--ink2);margin:12px 0 4px}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opt{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--sf);padding:8px 14px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--brand);background:#FF8A0022;color:#fff}
+.chat{display:grid;gap:10px}
+.bub{background:var(--sf);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:12px 14px;max-width:92%}
+.me{justify-self:end;background:#FF8A0022;border-color:#FF8A0066;border-radius:18px 18px 6px 18px}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:#f2f2f7;color:#08090F;border-radius:14px;padding:12px 14px;font-size:14px;z-index:10;display:none}
+.toast.on{display:block}
+.steps{display:flex;gap:6px;margin:4px 0 14px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--brand)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}.dl dt{color:var(--ink3)}.dl dd{margin:0;text-align:right}
+.big123{font-size:44px;font-weight:800;color:var(--bad);line-height:1}
+.fig{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:150px;margin-top:10px}
+.fig div{display:grid;gap:4px;justify-items:center;align-self:end;font-size:12px;color:var(--ink2)}
+.fig span{width:100%;border-radius:6px 6px 0 0;background:var(--data)}
+</style>
+<div class="phone" id="phone" aria-label="Teléfono con Jockey App">
+  <div class="scr" id="scr"></div>
+  <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div id="shb"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<style>
+.notes h2{font-size:22px;margin:0 0 4px}
+.notes .sub{color:var(--ink2);margin:0 0 18px}
+.notes h3{font-size:14px;color:var(--ink2);margin:22px 0 8px;font-weight:700}
+.pat{display:flex;flex-wrap:wrap;gap:6px}
+.pat span{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--sf)}
+.ba{width:100%;border-collapse:collapse;font-size:14px}
+.ba th{text-align:left;color:var(--ink3);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ba td{vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}
+.ba td:first-child{color:var(--ink3);text-decoration:line-through;text-decoration-color:#FF5C8099}
+.notes ul{margin:0;padding-left:20px;color:var(--ink2);font-size:14px}
+.notes li{margin:4px 0}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.jump a{font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.jump a[aria-current=page]{border-color:var(--brand);color:var(--brand)}
+@media(max-width:600px){.ba thead{display:none}.ba tr{display:grid;padding:6px 0}.ba td{border:0;padding:2px 0}}
+</style>
+<aside class="notes" aria-live="polite">
+  <h2 id="n-t"></h2>
+  <p class="sub" id="n-s"></p>
+  <h3>Patrones de contenido</h3>
+  <div class="pat" id="n-p"></div>
+  <h3>Antes (Figma) y después</h3>
+  <table class="ba"><thead><tr><th>Figma</th><th>Prototipo</th></tr></thead><tbody id="n-b"></tbody></table>
+  <h3>Accesibilidad y ética</h3>
+  <ul id="n-a"></ul>
+  <nav class="jump" id="jump" aria-label="Ir a una pantalla"></nav>
+</aside>
+</div>
+
+<script>
+{
+const DAY=864e5, today=new Date(); today.setHours(0,0,0,0);
+const addD=n=>new Date(today.getTime()+n*DAY);
+const M=['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'];
+const ML=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fd=d=>`${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
+const nf=n=>new Intl.NumberFormat('es-CO').format(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=d=>Math.round((d-today)/DAY);
+const plazo=d=>{const n=days(d);if(n<0)return `Venció hace ${-n} ${-n===1?'día':'días'}`;if(n===0)return 'Vence hoy';if(n===1)return 'Vence mañana';return `Vence en ${n} días`};
+
+/* ---- Content model (datos de ejemplo) ---- */
+const moto={placa:'KXT42F',modelo:'Honda CB500F 2023',color:'Negra y naranja',km:12450,senal:'Conectada',hace:2};
+const docs=[
+ {id:'soat',tipo:'SOAT',largo:'Seguro Obligatorio de Accidentes de Tránsito',num:'9876543210',vence:addD(26),oblig:true},
+ {id:'rtm',tipo:'RTM',largo:'Revisión técnico-mecánica',num:'RT-123456',vence:addD(152),oblig:true},
+ {id:'lt',tipo:'Licencia de tránsito',largo:'Tarjeta de propiedad',num:'10987654321',vence:null,oblig:true},
+ {id:'pol',tipo:'Póliza voluntaria',largo:'Todo riesgo, no es obligatoria',num:'PR-554433',vence:addD(-12),oblig:false}];
+const servicios=[
+ {tipo:'Cambio de aceite',km:11500,fecha:addD(-38),hecho:true,int:3000},
+ {tipo:'Tensión de cadena',km:10200,fecha:addD(-73),hecho:true,int:5000},
+ {tipo:'Revisión de frenos',km:12900,hecho:false},
+ {tipo:'Revisión general',km:15000,hecho:false}];
+const perfil={nombre:'Carlos Rodríguez',ced:'1012345678',correo:'carlos.rod@ejemplo.com',cel:'300 123 4567',ciudad:'Bogotá',lic:'A2',licVence:addD(130),contacto:'Ana Gómez'};
+let leidas=new Set(), compartir=null, asis={step:0}, verCed=false;
+
+const estadoDoc=d=>{if(!d.vence)return{t:'Vigente',c:'ok',i:'✓',sev:0};const n=days(d.vence);if(n<0)return{t:'Vencido',c:'bad',i:'✕',sev:d.oblig?3:2};if(n<=30)return{t:'Por vencer',c:'warn',i:'⚠',sev:2};return{t:'Vigente',c:'ok',i:'✓',sev:0}};
+const proxServ=s=>s.km-moto.km;
+function alertas(){
+ const a=[];
+ docs.forEach(d=>{const e=estadoDoc(d);if(!e.sev)return;
+  if(e.t==='Vencido'&&d.oblig)a.push({id:d.id,sev:'Urgente',t:`Tu ${d.tipo} está vencido`,b:`${plazo(d.vence)}. No circules hasta renovarlo: pueden inmovilizar la moto.`,cta:`Renovar ${d.tipo}`,go:'renovar:'+d.id});
+  else if(e.t==='Vencido')a.push({id:d.id,sev:'Atención',t:`Tu ${d.tipo.toLowerCase()} está vencida`,b:`${plazo(d.vence)}. No es obligatoria: puedes circular, pero sin esa cobertura.`,cta:'Ver opciones',go:'renovar:'+d.id});
+  else a.push({id:d.id,sev:'Atención',t:`Tu ${d.tipo} vence en ${days(d.vence)} días`,b:`Vence el ${fd(d.vence)}. Sin ${d.tipo} vigente pueden inmovilizar la moto.`,cta:`Renovar ${d.tipo}`,go:'renovar:'+d.id})});
+ servicios.filter(s=>!s.hecho&&proxServ(s)<=500).forEach(s=>a.push({id:s.tipo,sev:proxServ(s)<=0?'Urgente':'Atención',t:`${s.tipo} en ${nf(proxServ(s))} km`,b:`Está programada a los ${nf(s.km)} km. Frenos gastados alargan la distancia de frenado.`,cta:'Ver mantenimiento',go:'#mantenimiento'}));
+ a.push({id:'fw',sev:'Informativa',t:'Hay una versión nueva del rastreador',b:'Mejora la precisión del GPS. Se instala sola cuando la moto esté apagada.',cta:'Ver novedades',go:'toast:Versión 2.4: mejor precisión en zonas con edificios altos.'});
+ const o={Urgente:0,'Atención':1,Informativa:2};return a.sort((x,y)=>o[x.sev]-o[y.sev]);
+}
+const sevBadge=s=>s==='Urgente'?'<span class="badge b-bad">✕ Urgente</span>':s==='Atención'?'<span class="badge b-warn">⚠ Atención</span>':'<span class="badge b-info">ℹ Informativa</span>';
+const docBadge=d=>{const e=estadoDoc(d);return `<span class="badge b-${e.c}"><span aria-hidden="true">${e.i}</span> ${e.t}</span>`};
+const header=()=>{const n=alertas().filter(a=>!leidas.has(a.id)).length;return `<header class="hd"><div class="mark" role="img" aria-label="Jockey App"><span aria-hidden="true">Ⅱ</span></div><div><b>Jockey App</b><small><span aria-hidden="true">●</span> ${moto.senal} · hace ${moto.hace} min</small></div><button class="bell" data-go="#alertas" aria-label="Alertas, ${n} sin leer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>${n?`<i aria-hidden="true">${n}</i>`:''}</button></header>`};
+
+/* ---- Pantallas ---- */
+const V={};
+V.inicio=()=>{const al=alertas();const peor=al.find(a=>a.sev==='Urgente')?'Urgente':al.find(a=>a.sev==='Atención')?'Atención':'ok';
+ const puede=docs.filter(d=>d.oblig).every(d=>estadoDoc(d).t!=='Vencido');
+ const gen=servicios.find(s=>s.tipo==='Revisión general');
+ return `<div class="pg"><h1>Tu moto hoy</h1><p class="lead">${esc(moto.modelo)} · placa ${moto.placa}</p>
+ <section class="hero" aria-labelledby="h-est"><span class="badge ${puede?'b-ok':'b-bad'}">${puede?'✓ Puedes circular':'✕ No circules'}</span><p class="big" id="h-est" style="margin:10px 0 4px">${puede?'SOAT y RTM vigentes':'Tienes un documento obligatorio vencido'}</p><p class="k" style="margin:0">${al.filter(a=>a.sev!=='Informativa').length} cosas requieren atención · ${nf(moto.km)} km en total</p>
+ <p class="k" style="margin:14px 0 0">Revisión general en ${nf(proxServ(gen))} km (a los ${nf(gen.km)} km)</p><div class="bar" role="img" aria-label="Avance hasta la revisión general: ${Math.round((1-proxServ(gen)/3000)*100)} %"><span style="width:${Math.round((1-proxServ(gen)/3000)*100)}%"></span></div></section>
+ <h2 class="sec">Requiere atención</h2>${al.filter(a=>a.sev!=='Informativa').slice(0,3).map(alertCard).join('')}
+ <button class="link" data-go="#alertas">Ver todas las alertas (${al.length})</button>
+ <h2 class="sec">Módulos</h2><div class="grid2">
+ <a class="tile" href="#gps"><b>GPS</b><span class="k">Detenida · hace 2 min</span></a>
+ <a class="tile" href="#mantenimiento"><b>Mantenimiento</b><span class="k">Frenos en ${nf(proxServ(servicios[2]))} km</span></a>
+ <a class="tile" href="#guantera"><b>Guantera</b><span class="k">${docs.filter(d=>estadoDoc(d).sev).length} documentos por revisar</span></a>
+ <a class="tile" href="#estadisticas"><b>Estadísticas</b><span class="k">1.240 km este mes</span></a></div>
+ <a class="tile" href="#asistencia" style="margin-top:10px;border-color:#FF5C8055"><b style="color:var(--bad)">Asistencia</b><span class="k">¿Te quedaste varado? Pide ayuda en 4 pasos</span></a></div>`};
+const alertCard=a=>`<article class="card alert ${a.sev}">${sevBadge(a.sev)}<h3>${esc(a.t)}</h3><p>${esc(a.b)}</p><div class="row"><button class="link" data-go="${esc(a.go)}">${esc(a.cta)}</button>${leidas.has(a.id)?'<span class="k">Leída</span>':`<button class="link" style="color:var(--ink2);font-weight:500" data-read="${esc(a.id)}">Marcar como leída</button>`}</div></article>`;
+
+V.alertas=()=>{const al=alertas();return `<div class="pg"><h1>Alertas</h1><p class="lead">Ordenadas por urgencia. Solo lo urgente te pide actuar hoy.</p>${['Urgente','Atención','Informativa'].map(s=>{const l=al.filter(a=>a.sev===s);return l.length?`<h2 class="sec">${s} (${l.length})</h2>${l.map(alertCard).join('')}`:''}).join('')}</div>`};
+
+V.guantera=()=>`<div class="pg"><h1>Guantera</h1><p class="lead">Los documentos de tu moto ${moto.placa}. Te avisamos 30, 7 y 1 día antes de que venzan.</p>
+ <button class="btn pri" data-sheet="subir">Subir documento</button><div style="height:14px"></div>
+ ${docs.map(d=>`<article class="card"><div class="row"><div><h2 style="font-size:17px;margin:0">${esc(d.tipo)}</h2><p class="k" style="margin:2px 0 0">${esc(d.largo)}</p></div>${docBadge(d)}</div>
+ <dl class="dl" style="margin:12px 0 6px"><dt>Número</dt><dd>${esc(d.num)}</dd><dt>Vencimiento</dt><dd>${d.vence?fd(d.vence):'No vence'}</dd>${d.vence?`<dt>Plazo</dt><dd>${plazo(d.vence)}</dd>`:''}</dl>
+ <div class="row">${estadoDoc(d).sev?`<button class="link" data-go="renovar:${d.id}">${d.oblig?'Renovar '+esc(d.tipo):'Ver opciones'}</button>`:'<span></span>'}<button class="link" style="color:var(--ink2)" data-go="toast:La vista del PDF no está disponible en el prototipo.">Ver PDF de ${esc(d.tipo)}</button></div></article>`).join('')}</div>`;
+
+V.mantenimiento=()=>{const al=alertas().some(a=>servicios.some(s=>s.tipo===a.id));const prox=servicios.filter(s=>!s.hecho).sort((a,b)=>a.km-b.km);const hist=servicios.filter(s=>s.hecho).sort((a,b)=>b.fecha-a.fecha);
+ return `<div class="pg"><h1>Mantenimiento</h1><p class="lead">Lo que viene y lo que ya le hiciste a la moto.</p>
+ <section class="card"><p class="k" style="margin:0">Estado general</p><p class="big" style="margin:4px 0;color:${al?'var(--warn)':'var(--ok)'}">${al?'Requiere atención':'Al día'}</p><p class="k" style="margin:0">${al?'1 servicio está a menos de 500 km':'Ningún servicio pendiente cerca'}</p></section>
+ <button class="btn pri" data-sheet="servicio">Registrar servicio</button>
+ <h2 class="sec">Próximos servicios</h2>${prox.map(s=>`<article class="card"><div class="row"><b>${esc(s.tipo)}</b>${proxServ(s)<=500?'<span class="badge b-warn">⚠ Atención</span>':'<span class="badge b-info">Programado</span>'}</div><p class="k" style="margin:6px 0 0">En ${nf(proxServ(s))} km (a los ${nf(s.km)} km)</p></article>`).join('')}
+ <h2 class="sec">Historial</h2>${hist.length?hist.map(s=>`<article class="card"><div class="row"><b>${esc(s.tipo)}</b><span class="badge b-ok">✓ Realizado</span></div><p class="k" style="margin:6px 0 0">${fd(s.fecha)} · a los ${nf(s.km)} km</p></article>`).join(''):'<p class="card">Aún no tienes servicios registrados. Registra el último cambio de aceite y te avisamos el próximo.</p>'}</div>`};
+
+V.gps=()=>`<div class="pg"><h1>GPS en vivo</h1><p class="lead">Dónde está tu moto ahora.</p>
+ <div class="map" role="img" aria-label="Mapa: la moto está detenida en Carrera 7 número 45-23, Chapinero"><svg viewBox="0 0 353 220" aria-hidden="true"><defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#123040" stroke-width="1"/></pattern></defs><rect width="353" height="220" fill="url(#g)"/><path d="M0 150 C80 140 120 90 190 100 S300 60 353 70" stroke="#1e4a60" stroke-width="10" fill="none"/><path d="M170 0V220" stroke="#1e4a60" stroke-width="8"/><circle cx="170" cy="104" r="22" fill="#00CEE933"/><circle cx="170" cy="104" r="9" fill="#00CEE9"/></svg></div>
+ ${compartir?`<section class="card" style="border-color:#00CEE966"><b>${esc(compartir.con)} ve tu ubicación</b><p class="k" style="margin:4px 0 10px">Hasta las ${compartir.hasta}. Nadie más la ve.</p><button class="btn" data-act="stopshare">Dejar de compartir</button></section>`:''}
+ <section class="card"><p class="k" style="margin:0">Posición actual · hace 2 min</p><p style="font-size:20px;font-weight:700;margin:4px 0">Cra. 7 # 45-23</p><p class="k" style="margin:0">Chapinero, Bogotá · 4,6352° N, 74,0641° O</p>
+ <div class="row" style="margin-top:12px"><span class="badge b-warn">■ Detenida</span><span class="badge b-ok">✓ Señal GPS buena</span></div></section>
+ <button class="btn" data-go="toast:Hoy: 2 recorridos, 18 km. El detalle llega en la siguiente versión.">Ver recorridos de hoy</button><div style="height:10px"></div>
+ ${compartir?'':'<button class="btn" data-sheet="compartir">Compartir ubicación</button><div style="height:10px"></div>'}
+ <a class="btn dan" href="#asistencia" style="text-decoration:none">Pedir asistencia</a></div>`;
+
+V.estadisticas=()=>{const w=[['Sem. 1',280],['Sem. 2',350],['Sem. 3',310],['Sem. 4',300],['Sem. 5',0]];const mx=350;
+ return `<div class="pg"><h1>Estadísticas</h1><p class="lead">Tus recorridos de ${ML[today.getMonth()]}. Datos de ejemplo.</p>
+ <div class="grid2"><div class="card"><p class="big" style="color:var(--brand)">1.240 km</p><p class="k" style="margin:0">Distancia este mes</p></div><div class="card"><p class="big" style="color:var(--ok)">42</p><p class="k" style="margin:0">Recorridos</p></div>
+ <div class="card"><p class="big" style="color:var(--warn)">98 km/gal</p><p class="k" style="margin:0">Consumo promedio</p></div><div class="card"><p class="big" style="color:var(--data)">96 %</p><p class="k" style="margin:0">Del tiempo dentro del límite de velocidad</p></div></div>
+ <section class="card"><h2 style="font-size:16px;margin:0">Kilómetros por semana</h2><p class="k" style="margin:2px 0 0">La semana 5 va empezando</p><div class="fig">${w.map(([s,v])=>`<div><b style="color:var(--ink);font-weight:600">${v?nf(v):'—'}</b><span style="height:${Math.max(2,v/mx*100)}px"></span>${s}</div>`).join('')}</div></section>
+ <p class="k">No mostramos velocidad máxima: en Colombia el límite es 50 km/h en ciudad y 90 km/h en carreteras nacionales.</p></div>`};
+
+V.perfil=()=>`<div class="pg"><h1>Perfil</h1><p class="lead">Tus datos y cómo te avisamos. Datos de ejemplo.</p>
+ <section class="card"><div class="row"><b style="font-size:19px">${esc(perfil.nombre)}</b><span class="badge b-ok">✓ Cuenta verificada</span></div>
+ <dl class="dl" style="margin-top:12px"><dt>Cédula</dt><dd>${verCed?nf(perfil.ced):'••••••'+perfil.ced.slice(-4)} <button class="link" style="font-size:13px" data-act="ced" aria-label="${verCed?'Ocultar':'Mostrar'} cédula">${verCed?'Ocultar':'Mostrar'}</button></dd>
+ <dt>Correo</dt><dd>${esc(perfil.correo)}</dd><dt>Celular</dt><dd>${esc(perfil.cel)}</dd><dt>Ciudad</dt><dd>${esc(perfil.ciudad)}</dd>
+ <dt>Licencia de conducción</dt><dd>Categoría ${perfil.lic} · ${plazo(perfil.licVence).toLowerCase()}</dd><dt>Contacto de confianza</dt><dd>${esc(perfil.contacto)}</dd></dl></section>
+ <h2 class="sec">Avisos de vencimiento</h2><section class="card">${[['30 días antes',true],['7 días antes',true],['1 día antes',true]].map(([t,v],i)=>`<label style="display:flex;justify-content:space-between;align-items:center;margin:0;min-height:44px;color:var(--ink)">${t}<input type="checkbox" ${v?'checked':''} style="width:24px;min-height:24px;accent-color:#FF8A00"></label>`).join('')}</section>
+ <button class="btn" data-go="toast:Edición de perfil: siguiente versión del prototipo.">Editar perfil</button><div style="height:10px"></div><button class="btn ghost" data-go="#bienvenida">Cerrar sesión</button></div>`;
+
+V.bienvenida=()=>`<div class="pg" style="padding-top:36px"><div class="mark" style="width:56px;height:56px;font-size:24px" role="img" aria-label="Jockey App"><span aria-hidden="true">Ⅱ</span></div>
+ <h1 style="font-size:34px;margin-top:22px">Tus papeles y tu moto al día, en un solo lugar.</h1><p class="lead">Te avisamos antes de que venzan el SOAT y la revisión técnico-mecánica, llevamos el mantenimiento por kilómetros y te ayudamos si te quedas varado.</p>
+ <button class="btn pri" data-go="#inicio">Crear cuenta</button><p class="k" style="margin:6px 0 16px">3 pasos, unos 2 minutos: tus datos, tu moto y tu primer documento.</p>
+ <button class="btn" data-go="#inicio">Iniciar sesión</button><div style="height:16px"></div>
+ <button class="btn ghost" data-go="toast:Modo de exploración: verás una moto de ejemplo.">Explorar sin cuenta</button><p class="k" style="margin:6px 0">Verás una moto de ejemplo. Para tus documentos y el GPS necesitas una cuenta.</p></div>`;
+
+const ASTEPS=4;
+V.asistencia=()=>{const s=asis;const bar=`<div class="steps" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=s.step?'on':''}"></i>`).join('')}</div>`;
+ const back=s.step>0&&!s.enviada?'<button class="link" data-act="aback">Atrás</button>':'';
+ let h=`<div class="pg"><h1>Asistencia</h1><p class="lead">Te conectamos con ayuda cercana. ${s.enviada?'':`Paso ${Math.max(1,s.step)} de ${ASTEPS}.`}</p>${s.enviada?'':bar}<div class="chat" aria-live="polite">`;
+ h+=`<p class="bub">Hola. Primero lo más importante: ¿estás en un lugar seguro?</p>`;
+ if(s.step===0)return h+`</div><div class="opts"><button class="opt" data-a="seguro">Sí, estoy a salvo</button><button class="opt" data-a="accidente">Hubo un accidente</button></div>${back}</div>`;
+ if(s.accidente)return h+`<p class="bub me">Hubo un accidente</p><div class="bub" style="border-color:#FF5C8077"><p style="margin:0 0 6px">Si hay personas heridas, llama ya a la línea de emergencias:</p><p class="big123">123</p><p class="k" style="margin:6px 0 0">Aléjate del tráfico y no muevas a quien esté herido.</p></div><a class="btn dan" href="tel:123" style="text-decoration:none;margin-top:10px">Llamar al 123</a><div style="height:10px"></div><button class="btn" data-a="seguro">Ya estoy a salvo: pedir ayuda para la moto</button></div></div>`;
+ h+=`<p class="bub me">Sí, estoy a salvo</p><p class="bub">Bien. ¿Qué le pasa a la moto?</p>`;
+ const tipos=['Pinchazo','No enciende o batería','Sin gasolina','Recalentamiento','Falla mecánica','Otro problema'];
+ if(s.step===1)return h+`</div><div class="opts">${tipos.map(t=>`<button class="opt" data-t="${t}">${t}</button>`).join('')}</div>${back}</div>`;
+ h+=`<p class="bub me">${esc(s.tipo)}</p><p class="bub">Vamos a enviar la ayuda a la última ubicación de la moto: <b>Cra. 7 # 45-23, Chapinero</b> (hace 2 min). ¿Es correcta?</p>`;
+ if(s.step===2)return h+`</div><div class="opts"><button class="opt" data-a="ubi">Sí, es correcta</button><button class="opt" data-a="otra">Estoy en otro lugar</button></div>${s.otra?`<label for="dir">Escribe dónde estás</label><input id="dir" placeholder="Ej.: Calle 26 con Carrera 50" value="${esc(s.dir||'')}"><div style="height:10px"></div><button class="btn pri" data-a="dirok">Usar esta dirección</button>`:''}${back}</div>`;
+ h+=`<p class="bub me">${esc(s.dir||'Sí, es correcta')}</p><p class="bub">¿Quieres que avisemos a ${esc(perfil.contacto)}? Verá tu ubicación durante 1 hora. Puedes dejar de compartir cuando quieras.</p>`;
+ if(s.step===3)return h+`</div><div class="opts"><button class="opt" data-a="avisar">Sí, avisar a ${esc(perfil.contacto.split(' ')[0])}</button><button class="opt" data-a="noavisar">No avisar a nadie</button></div>${back}</div>`;
+ h+=`<p class="bub me">${s.avisar?'Sí, avisar a '+esc(perfil.contacto.split(' ')[0]):'No avisar a nadie'}</p>`;
+ if(!s.enviada)return h+`<div class="bub"><b>Revisa y confirma</b><dl class="dl" style="margin-top:8px"><dt>Problema</dt><dd>${esc(s.tipo)}</dd><dt>Dónde</dt><dd>${esc(s.dir||'Cra. 7 # 45-23')}</dd><dt>Aviso</dt><dd>${s.avisar?esc(perfil.contacto):'Nadie'}</dd></dl></div></div><div style="height:12px"></div><button class="btn dan" data-a="enviar">Pedir asistencia</button>${back}</div>`;
+ const est=['Enviada','Asignada','En camino'];
+ return h+`<div class="bub" style="border-color:#00CEE966"><span class="badge b-ok">✓ ${est[s.fase]}</span><p style="margin:8px 0 4px"><b>${s.fase===0?'Recibimos tu solicitud.':s.fase===1?'Un técnico de Grúas Norte tomó tu caso.':'El técnico va en camino: llega en unos 25 min.'}</b></p><p class="k" style="margin:0">N.º de seguimiento ${s.num}. ${s.avisar?esc(perfil.contacto)+' ya puede ver tu ubicación.':''}</p></div></div><div style="height:12px"></div>${s.cancelar?`<div class="card"><p style="margin:0 0 10px">¿Cancelar la solicitud ${s.num}? El técnico dejará de venir.</p><button class="btn dan" data-a="sicancel">Sí, cancelar</button><div style="height:8px"></div><button class="btn" data-a="nocancel">No, seguir esperando</button></div>`:'<button class="btn" data-a="cancel">Cancelar solicitud</button>'}<p class="k">Proveedor y tiempos simulados.</p></div>`};
+
+/* ---- Hojas (sheets) ---- */
+const SH={
+ subir:()=>`<h2 id="sh-t">Subir documento</h2><p class="k">Con la fecha de vencimiento calculamos el estado y los avisos.</p><form id="f-doc"><label for="d-tipo">Tipo de documento</label><select id="d-tipo"><option>SOAT</option><option>RTM</option><option>Licencia de tránsito</option><option>Póliza voluntaria</option></select><label for="d-num">Número</label><input id="d-num" required inputmode="numeric" autocomplete="off"><label for="d-v">Fecha de vencimiento</label><input id="d-v" type="date" required><label for="d-f">Archivo (PDF o foto, máx. 10 MB)</label><input id="d-f" type="file" accept=".pdf,image/*"><p class="k" id="d-err" role="alert"></p><button class="btn pri">Guardar documento</button></form><div style="height:8px"></div><button class="btn ghost" data-close>Cancelar</button>`,
+ servicio:()=>`<h2 id="sh-t">Registrar servicio</h2><form id="f-srv"><label for="s-tipo">Servicio</label><select id="s-tipo"><option>Cambio de aceite</option><option>Revisión de frenos</option><option>Tensión de cadena</option><option>Cambio de llantas</option><option>Revisión general</option><option>Otro</option></select><label for="s-km">Kilometraje al hacerlo (km)</label><input id="s-km" inputmode="numeric" value="${moto.km}" required><p class="k" id="s-err" role="alert"></p><button class="btn pri">Guardar servicio</button></form><div style="height:8px"></div><button class="btn ghost" data-close>Cancelar</button>`,
+ compartir:()=>`<h2 id="sh-t">Compartir ubicación</h2><p class="k">Solo la persona que elijas verá dónde está la moto, y solo durante el tiempo que elijas.</p><label for="c-con">Con quién</label><select id="c-con"><option>${esc(perfil.contacto)}</option></select><p style="margin:14px 0 4px;font-size:14px;color:var(--ink2)">Por cuánto tiempo</p><div class="opts" id="c-dur"><button class="opt" type="button" aria-pressed="false" data-min="15">15 min</button><button class="opt" type="button" aria-pressed="true" data-min="60">1 hora</button><button class="opt" type="button" aria-pressed="false" data-min="480">8 horas</button></div><p class="k">Puedes dejar de compartir en cualquier momento desde GPS.</p><button class="btn pri" data-act="share">Compartir durante <span id="c-lbl">1 hora</span></button><div style="height:8px"></div><button class="btn ghost" data-close>Cancelar</button>`};
+const renovar=id=>{const d=docs.find(x=>x.id===id);return `<h2 id="sh-t">${d.oblig?'Renovar '+esc(d.tipo):'Póliza voluntaria'}</h2><p>${d.oblig?`Puedes comprar el ${esc(d.tipo)} con cualquier aseguradora autorizada, en línea o en un punto físico. Cuando lo tengas, súbelo aquí y actualizamos el estado.`:'Esta póliza no es obligatoria. Sin ella puedes circular, pero los daños a tu moto no quedan cubiertos.'}</p><p class="k">Jockey App no vende seguros. Si algún día mostramos ofertas, irán marcadas como “Aliado”.</p><button class="btn pri" data-sheet="subir">Subir el nuevo ${esc(d.tipo)}</button><div style="height:8px"></div><button class="btn ghost" data-close>Cerrar</button>`};
+
+/* ---- Notas de contenido por pantalla ---- */
+const N={
+ inicio:['Inicio','Responde primero “¿puedo circular hoy?” con un estado calculado.',['P02 Alerta','P03 Insignia','P04 Dato con unidad','P05 Marca de tiempo'],[['Tu moto, bajo control','Tu moto hoy · Puedes circular: SOAT y RTM vigentes'],['Próximo servicio 2,550 km','Revisión general en 2.550 km (a los 15.000 km)'],['SOAT próximo a vencer · 26 días restantes · Resolver ahora →','Tu SOAT vence en 26 días · Renovar SOAT'],['Revisión de frenos · AVISO · Resolver ahora →','Revisión de frenos en 450 km · Ver mantenimiento']],['Estado con ícono y palabra, nunca solo color (1.4.1).','La barra de avance tiene nombre accesible con su porcentaje (1.1.1).','Solo 3 alertas en Inicio y ordenadas por severidad: sin urgencia falsa.']],
+ alertas:['Alertas','Severidad real: Urgente, Atención o Informativa.',['P02 Alerta','P03 Insignia','P07 Estado vacío'],[['Centro de alertas · 4 notificaciones','Alertas · ordenadas por urgencia'],['Actualización de software · Resolver ahora →','Hay una versión nueva del rastreador · Informativa · Ver novedades'],['Resolver ahora → (×8 en el Figma)','Botones con verbo + objeto: Renovar SOAT, Ver mantenimiento']],['Cada enlace se entiende fuera de contexto (2.4.4).','“Marcar como leída” baja el contador de la campana, cuyo nombre accesible incluye el número.','Patrón engañoso evitado: urgencia falsa (Mathur et al., 2019).']],
+ guantera:['Guantera','Cada documento muestra un solo estado, calculado desde su fecha.',['P01 Tarjeta de documento','P03 Insignia','P06 Botón','P09 Confirmación'],[['Guantera digital · Docs · Documentos','Guantera (un solo nombre en todo el producto)'],['SOAT · 03 Ago 2025 · AL DÍA','SOAT · 5 ene. 2027 · ⚠ Por vencer · Vence en 26 días'],['Póliza Todo Riesgo · Vencido · RENOVAR','Póliza voluntaria · ✕ Vencido · Ver opciones (no es obligatoria)'],['Ver PDF →','Ver PDF de SOAT']],['Formulario con etiquetas visibles y error anunciado (3.3.1, 4.1.3).','“Renovar” explica opciones neutrales: ningún aliado se presenta como dato de estado.']],
+ mantenimiento:['Mantenimiento','Separa lo que viene de lo que ya se hizo; el estado general sale del peor servicio.',['P03 Insignia','P04 Dato con unidad','P06 Botón','P07 Estado vacío','P09 Confirmación'],[['Estado general · Óptimo · Sin fallas críticas','Estado general · Requiere atención · 1 servicio a menos de 500 km'],['HISTORIAL DE SERVICIOS (con “Pendiente”)','Próximos servicios / Historial'],['11500 km · 12 Mar 2026','A los 11.500 km · fecha en formato es-CO']],['Las tarjetas ya no tienen chevrón “›” ni enlace de 12 px: toda la tarjeta es el objetivo táctil (2.5.8).']],
+ gps:['GPS en vivo','La dirección legible va primero; las coordenadas, en formato español.',['P03 Insignia','P05 Marca de tiempo','P10 Consentimiento','P06 Botón'],[['Excelente','✓ Señal GPS buena'],['4.6352° N, 74.0641° W','4,6352° N, 74,0641° O'],['COMPARTIR UBICACIÓN','Compartir ubicación → con quién, por cuánto tiempo y cómo detenerlo'],['NECESITO ASISTENCIA','Pedir asistencia']],['El mapa tiene texto alternativo con la dirección (1.1.1).','Ubicación compartida con duración y botón para detener: alternativa ética al “compartir” sin límites.']],
+ estadisticas:['Estadísticas','Datos sin juicio y sin premiar la velocidad.',['P04 Dato con unidad','P07 Estado vacío'],[['Velocidad Máx · 118 km/h','% del tiempo dentro del límite de velocidad'],['1,240 · Distancia · km','1.240 km · Distancia este mes'],['Gráfica vacía con días (Lun–Dom) y rótulo “Este mes”','Kilómetros por semana del mes, con valores escritos']],['118 km/h supera el máximo legal de 90 km/h en carretera (Ley 2251 de 2022).','Cada barra lleva su número escrito: la gráfica no depende del color.']],
+ asistencia:['Asistencia: flujo conversacional','Una pregunta por paso, opciones cerradas y salida directa al 123.',['P11 Paso conversacional','P10 Consentimiento','P06 Botón','P08 Error','P09 Confirmación'],[['SOLICITAR ASISTENCIA → lista de talleres para llamar por cuenta propia','4 pasos: ¿estás a salvo? → qué le pasa → dónde estás → a quién avisar → Pedir asistencia'],['(sin ruta para accidentes)','Hubo un accidente → Llama al 123'],['(sin confirmación de que alguien viene)','Estado: Enviada → Asignada → En camino, con N.º de seguimiento'],['Un toque comparte la ubicación con “Papá”, sin límite','Avisar a un contacto durante 1 hora, con opción de detener']],['Los mensajes nuevos se anuncian con aria-live (4.1.3).','Ayuda en el mismo lugar en todas las pantallas: SOS en la barra (3.2.6 Consistent Help).','Cancelar pide confirmación sin culpar ni presionar.']],
+ perfil:['Perfil','Datos personales enmascarados y avisos configurables.',['P04 Dato con unidad','P06 Botón','P09 Confirmación'],[['Motociclista Pro','(eliminado: etiqueta sin significado)'],['Cédula de Ciudadanía 1.012.345.678','Cédula ••••••5678 · Mostrar'],['CERRAR SESIÓN','Cerrar sesión']],['Enmascarar la cédula protege ante miradas ajenas (Ley 1581 de 2012).','Casillas de 24 px dentro de filas de 44 px (2.5.8).']],
+ bienvenida:['Bienvenida','Beneficio concreto y lo que incluye cada forma de entrar.',['P12 Bienvenida','P06 Botón'],[['Bienvenido a Jockey App · Bienvenido de vuelta','Tus papeles y tu moto al día, en un solo lugar.'],['CREAR CUENTA → · Cédula · Contraseña · Datos de tu moto','Crear cuenta · 3 pasos, unos 2 minutos'],['CONTINUAR COMO INVITADO · Acceso limitado · Sin GPS ni documentos','Explorar sin cuenta · Verás una moto de ejemplo']],['Lenguaje neutro en género.','Al crear cuenta: permitir pegar contraseñas y gestores, sin pruebas cognitivas (3.3.8).']]};
+
+/* ---- Router y render ---- */
+const NAV=[['inicio','Inicio','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['gps','GPS','M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14'],['asistencia','SOS','M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'],['guantera','Guantera','M6 3h9l4 4v14H6zM14 3v5h5M9 14l2 2 4-4'],['perfil','Perfil','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']];
+const scr=document.getElementById('scr'),sheet=document.getElementById('sheet'),shb=document.getElementById('shb'),toastEl=document.getElementById('toast');
+let last=null,tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),3800)}
+function view(){const v=location.hash.slice(1);return V[v]?v:'inicio'}
+function render(focus){const v=view();scr.innerHTML=(v==='bienvenida'?'':header())+V[v]();
+ document.getElementById('nav').innerHTML=v==='bienvenida'?'':NAV.map(([id,t,d])=>`<a href="#${id}" class="${id==='asistencia'?'sos':''}" ${id===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${d}"/></svg>${t}${id==='asistencia'?'<span class="sr"> (asistencia)</span>':''}</a>`).join('');
+ const n=N[v];document.getElementById('n-t').textContent=n[0];document.getElementById('n-s').textContent=n[1];
+ document.getElementById('n-p').innerHTML=n[2].map(p=>`<span>${esc(p)}</span>`).join('');
+ document.getElementById('n-b').innerHTML=n[3].map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+ document.getElementById('n-a').innerHTML=n[4].map(x=>`<li>${esc(x)}</li>`).join('');
+ document.getElementById('jump').innerHTML=Object.keys(N).map(k=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${esc(N[k][0].split(':')[0])}</a>`).join('');
+ if(v!==last){scr.scrollTop=0;last=v;if(focus){const h=scr.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}}
+function openSheet(html){shb.innerHTML=html;sheet.classList.add('on');const f=shb.querySelector('input,select,button');f&&f.focus()}
+function closeSheet(){sheet.classList.remove('on');render()}
+function go(g){if(!g)return;if(g.startsWith('#')){closeSheet();if(location.hash===g)render(true);else location.hash=g}else if(g.startsWith('toast:'))toast(g.slice(6));else if(g.startsWith('renovar:'))openSheet(renovar(g.slice(8)))}
+let dur=60;
+document.getElementById('phone').addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
+ if(d.go){e.preventDefault();go(d.go)}
+ else if(d.read){leidas.add(d.read);render();toast('Alerta marcada como leída.')}
+ else if(d.sheet)openSheet(SH[d.sheet]());
+ else if('close' in d)closeSheet();
+ else if(d.min){dur=+d.min;b.parentElement.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));document.getElementById('c-lbl').textContent=b.textContent}
+ else if(d.act==='share'){const h=new Date(Date.now()+dur*6e4);compartir={con:perfil.contacto,hasta:h.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})};closeSheet();toast(`${perfil.contacto} ya puede ver tu ubicación.`)}
+ else if(d.act==='stopshare'){compartir=null;render();toast('Dejaste de compartir tu ubicación.')}
+ else if(d.act==='ced'){verCed=!verCed;render()}
+ else if(d.act==='aback'){asis.step=Math.max(0,asis.step-1);if(asis.step===0)asis.accidente=false;asis.otra=false;render()}
+ else if(d.t){asis.tipo=d.t;asis.step=2;render()}
+ else if(d.a){const a=d.a;
+  if(a==='seguro'){asis={step:1}}else if(a==='accidente'){asis={step:1,accidente:true}}
+  else if(a==='ubi'){asis.dir='';asis.step=3}else if(a==='otra'){asis.otra=true}
+  else if(a==='dirok'){const v=document.getElementById('dir').value.trim();if(!v){toast('Escribe una dirección o un punto de referencia.');return}asis.dir=v;asis.otra=false;asis.step=3}
+  else if(a==='avisar'||a==='noavisar'){asis.avisar=a==='avisar';asis.step=4}
+  else if(a==='enviar'){asis.enviada=true;asis.fase=0;asis.num='JA-'+(48000+today.getDate()*7);if(asis.avisar){const h=new Date(Date.now()+36e5);compartir={con:perfil.contacto,hasta:h.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}}[1,2].forEach(f=>setTimeout(()=>{if(asis.enviada&&!asis.cerrada){asis.fase=Math.max(asis.fase,f);if(view()==='asistencia')render()}},f*4000))}
+  else if(a==='cancel'){asis.cancelar=true}else if(a==='nocancel'){asis.cancelar=false}
+  else if(a==='sicancel'){asis={step:0,cerrada:true};toast('Solicitud cancelada. Si la necesitas, puedes pedirla de nuevo.')}
+  render()}
+});
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet()});
+sheet.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='f-doc'){const tipo=document.getElementById('d-tipo').value,num=document.getElementById('d-num').value.trim(),v=document.getElementById('d-v').value;
+  if(!num||!v){document.getElementById('d-err').textContent='Falta el número o la fecha de vencimiento.';return}
+  const [y,m,dd]=v.split('-').map(Number);const ven=new Date(y,m-1,dd);const d=docs.find(x=>x.tipo===tipo);if(d){d.num=num;d.vence=ven}
+  closeSheet();toast(`${tipo} guardado. ${days(ven)>30?'Te avisaremos 30 días antes de que venza.':plazo(ven)+'.'}`)}
+ if(f.id==='f-srv'){const tipo=document.getElementById('s-tipo').value,km=parseInt(document.getElementById('s-km').value.replace(/\D/g,''),10);
+  if(!km||km>moto.km){document.getElementById('s-err').textContent=`Escribe un kilometraje entre 1 y ${nf(moto.km)} km.`;return}
+  const p=servicios.find(s=>s.tipo===tipo&&!s.hecho);if(p){p.hecho=true;p.km=km;p.fecha=today}else servicios.push({tipo,km,fecha:today,hecho:true});
+  closeSheet();toast(`${tipo} registrado a los ${nf(km)} km.`)}});
+window.addEventListener('hashchange',()=>render(true));
+render();
+}
+</script>
+</body>
+</html>
