@@ -8,3 +8,4 @@ Sitio del proyecto final del curso Diseño de Contenido para Interfaces de Usuar
 - **Presentación final:** [documentos/presentacion.pdf](documentos/presentacion.pdf)
 
 Los datos personales y de motocicleta que aparecen en el prototipo son de ejemplo.
+
